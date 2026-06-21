@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useTimer } from './hooks/useTimer.js';
 import { CircularTimer } from './components/CircularTimer.jsx';
 import { Celebration }   from './components/Celebration.jsx';
+import { StatsPanel }    from './components/StatsPanel.jsx';
 
 // ── Duration presets ────────────────────────────────────────────────────────
 const DURATIONS = [
@@ -13,6 +15,8 @@ const DURATIONS = [
 
 // ── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
+  const [showStats, setShowStats] = useState(false);
+
   const {
     phase,
     timeLeft, totalTime,
@@ -100,12 +104,28 @@ export default function App() {
         <span className="logo">
           <span className="logo-icon">🧠</span> Focus
         </span>
-        {sessionCount > 0 && (
-          <span className="session-badge">
-            {sessionCount} session{sessionCount > 1 ? 's' : ''}
-          </span>
-        )}
+        <div className="header-right">
+          {sessionCount > 0 && (
+            <span className="session-badge">
+              {sessionCount} session{sessionCount > 1 ? 's' : ''}
+            </span>
+          )}
+          <button
+            className="stats-btn"
+            onClick={() => setShowStats(true)}
+            aria-label="Voir les statistiques"
+            title="Statistiques"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4"  />
+              <line x1="6"  y1="20" x2="6"  y2="14" />
+            </svg>
+          </button>
+        </div>
       </header>
+
+      {showStats && <StatsPanel onClose={() => setShowStats(false)} />}
 
       <main className="idle-screen">
         {/* ── Task input ── */}

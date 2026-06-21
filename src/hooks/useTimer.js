@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { trackEvent } from '../lib/analytics.js';
 
 // ── Break durations (minutes) ──────────────────────────────────────────────
 const BREAK_MAP = { 5: 1, 15: 3, 25: 5, 45: 9 };
@@ -92,6 +93,7 @@ export function useTimer() {
         setSessionCount(c => c + 1);
         setPhase('celebration');
         playChime('end');
+        trackEvent('focus_session_completed', { duration_minutes: workMinsRef.current });
       } else {
         // break finished
         setPhase('idle');
@@ -128,6 +130,7 @@ export function useTimer() {
     setTotalTime(secs);
     setPhase('running');
     playChime('start');
+    trackEvent('focus_session_started', { duration_minutes: mins });
   }, [getWorkMinutes]);
 
   const pause  = useCallback(() => setPhase('paused'), []);
